@@ -4,6 +4,11 @@ WORKDIR /app
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
+# 只装预编译 wheel，禁止从 sdist 源码编译。
+# 新 Python 版本（如 3.15）还没有对应 wheel 时，uv 会直接报
+# "no wheel available"，而不是先编译、再抛出难懂的 gcc 错误。
+ENV UV_NO_BUILD=1
+
 COPY pyproject.toml uv.lock ./
 
 RUN uv sync --frozen --no-dev --no-install-project

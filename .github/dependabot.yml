@@ -26,6 +26,11 @@ updates:
     assignees:
       - "tsinglinrain"
     open-pull-requests-limit: 3
+    ignore:
+      # 暂时跳过 Python 3.15：部分依赖尚无 cp315 wheel，镜像无法构建。
+      # 依赖发布 3.15 wheel 后删除此规则。
+      - dependency-name: "python"
+        versions: [">=3.15"]
     
   # GitHub Actions workflow更新
   - package-ecosystem: "github-actions"
