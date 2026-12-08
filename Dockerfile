@@ -1,4 +1,4 @@
-FROM python:3.14.8-alpine AS builder
+FROM python:3.14.9-alpine AS builder
 
 WORKDIR /app
 
@@ -13,7 +13,7 @@ COPY pyproject.toml uv.lock ./
 
 RUN uv sync --frozen --no-dev --no-install-project
 
-FROM python:3.14.8-alpine
+FROM python:3.14.9-alpine
 WORKDIR /app
 
 RUN apk add --no-cache curl
